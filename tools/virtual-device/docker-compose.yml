@@ -1,0 +1,35 @@
+# Virtual GPS2REST lab: fake GPS device + mock push ingest host.
+# Usage (from this directory):
+#   docker compose up --build
+# Then:
+#   curl -s http://127.0.0.1:8765/health
+#   TOKEN=$(python3 ../mint_jwt.py --pin 12345678)
+#   curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8765/location
+
+services:
+  ingest:
+    image: python:3.12-slim
+    working_dir: /tools
+    volumes:
+      - ../mock_gps_server.py:/tools/mock_gps_server.py:ro
+    command: ["python3", "mock_gps_server.py", "--host", "0.0.0.0", "--port", "8080"]
+    ports:
+      - "8080:8080"
+
+  device:
+    build: .
+    depends_on:
+      - ingest
+    ports:
+      - "8765:8765"
+    environment:
+      PULL_ENABLED: "1"
+      PUSH_ENABLED: "1"
+      GPS_URL: "http://ingest:8080/api/v2/gps"
+      FREQUENCY_SECONDS: "10"
+      JWT_ENABLED: "1"
+      JWT_PIN: "12345678"
+      PRIVACY_MODE: "random_noise"
+      GPS_LAT: "40.7128"
+      GPS_LON: "-74.0060"
+      GPS_SPEED_MPS: "3.0"

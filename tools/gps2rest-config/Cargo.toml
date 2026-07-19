@@ -1,0 +1,15 @@
+[package]
+name = "gps2rest-orbic-config"
+version = "0.1.0"
+edition = "2021"
+description = "Desktop config + status app for GPS2REST-ESP32-Orbic (USB serial, Rayhunter time sync)"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.31", default-features = true, features = ["default_fonts"] }
+egui = "0.31"
+espflash = { version = "4.5", default-features = false, features = ["serialport"] }
+pbkdf2 = "0.12"
+serialport = "4.6"
+sha2 = "0.10"
+thiserror = "2"

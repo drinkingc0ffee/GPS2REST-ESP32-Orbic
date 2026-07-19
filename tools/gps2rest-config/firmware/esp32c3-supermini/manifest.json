@@ -1,0 +1,15 @@
+{
+  "label": "ESP32-C3 SuperMini (HW-466AB)",
+  "chip": "esp32c3",
+  "bootloader_addr": "0x0",
+  "partitions_addr": "0x8000",
+  "boot_app0_addr": "0xe000",
+  "app_addr": "0x10000",
+  "files": {
+    "bootloader.bin": 12464,
+    "partitions.bin": 3072,
+    "boot_app0.bin": 8192,
+    "firmware.bin": 1075008
+  },
+  "version": "1.1.0-orbic"
+}
